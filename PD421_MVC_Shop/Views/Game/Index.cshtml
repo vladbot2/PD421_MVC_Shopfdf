@@ -1,0 +1,11 @@
+﻿@model IEnumerable<YourProjectNamespace.Models.Game>
+
+@foreach (var game in Model)
+{
+    <tr>
+        <td>@game.Name</td>
+        <td>
+            @Html.ActionLink("Delete", "DeleteGame", new { gameId = game.GameId }, new { @class = "btn btn-danger", onclick = "return confirm('Are you sure you want to delete this game?');" })
+        </td>
+    </tr>
+}
